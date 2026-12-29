@@ -1436,27 +1436,17 @@ button, input, select, textarea {
 /* ---------- Footer ---------- */
 .site-footer {
   background: #04160C;
-  color: rgba(240, 253, 244, 0.78);
-  padding: 46px 0 32px;
+  color: rgba(240, 253, 244, 0.82);
+  padding: 58px 0 32px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.footer-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 24px;
-  padding-bottom: 26px;
+.footer-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.3fr 0.95fr;
+  gap: 38px;
+  padding-bottom: 34px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.site-footer .brand__name {
-  color: #fff;
-}
-
-.site-footer .brand__sub {
-  color: rgba(240, 253, 244, 0.65);
 }
 
 .footer-logo-badge {
@@ -1468,30 +1458,113 @@ button, input, select, textarea {
 }
 
 .footer-logo-badge img {
-  width: 158px;
+  width: 164px;
   height: auto;
   display: block;
 }
 
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 22px;
+.footer-desc {
+  margin: 18px 0 0;
   font-size: 14px;
+  line-height: 1.65;
+  color: rgba(240, 253, 244, 0.72);
+  max-width: 30ch;
 }
 
-.footer-links a:hover {
+.footer-heading {
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--amber-400);
 }
 
+.footer-company-name {
+  margin: 0 0 14px;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #FFFFFF;
+}
+
+.footer-info-list,
+.footer-social-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.footer-info-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: rgba(240, 253, 244, 0.8);
+  line-height: 1.5;
+}
+
+.footer-info-list li svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--emerald-500);
+}
+
+.footer-info-list a:hover,
+.footer-social-list a:hover {
+  color: var(--amber-400);
+}
+
+.footer-social-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: rgba(240, 253, 244, 0.86);
+  transition: color 0.16s ease, transform 0.16s ease;
+}
+
+.footer-social-list a:hover {
+  transform: translateX(3px);
+}
+
+.social-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #FFFFFF;
+}
+
+.social-badge--web {
+  background: var(--emerald-600);
+}
+
+.social-badge--yt {
+  background: #FF0000;
+}
+
+.social-badge--tt {
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.social-badge--fb {
+  background: #1877F2;
+}
+
 .footer-bottom {
-  padding-top: 20px;
+  padding-top: 22px;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
   font-size: 13px;
-  color: rgba(240, 253, 244, 0.56);
+  color: rgba(240, 253, 244, 0.62);
 }
 
 /* ---------- Floating Action Buttons ---------- */
@@ -1549,7 +1622,8 @@ button, input, select, textarea {
   .segment-panel,
   .calc-wrapper,
   .proof-grid,
-  .contact-grid {
+  .contact-grid,
+  .footer-grid {
     grid-template-columns: 1fr;
   }
 

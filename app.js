@@ -222,7 +222,7 @@
   const feedbackTitle = document.getElementById('feedbackTitle');
   const feedbackSummary = document.getElementById('feedbackSummary');
   const copyRequestBtn = document.getElementById('copyRequestBtn');
-  const FORMSUBMIT_AJAX_URL = 'https://formsubmit.co/ajax/ctytruongphucsolar@gmail.com';
+  const FORMSUBMIT_AJAX_URL = 'https://formsubmit.co/ajax/54dfa5c2a114a0a0e89045135eacf17b';
   let latestSummaryText = '';
 
   leadForm?.addEventListener('submit', async (e) => {

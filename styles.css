@@ -1565,10 +1565,12 @@ button, input, select, textarea {
 
 .footer-bottom {
   padding-top: 22px;
+  padding-right: 190px;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px 28px;
   font-size: 13px;
   color: rgba(240, 253, 244, 0.62);
 }
@@ -1717,5 +1719,9 @@ button, input, select, textarea {
 
   .site-footer {
     padding-bottom: 92px;
+  }
+
+  .footer-bottom {
+    padding-right: 0;
   }
 }

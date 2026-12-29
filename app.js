@@ -259,22 +259,26 @@
     formFeedback.classList.remove('is-visible');
 
     try {
-      const formData = new FormData();
-      formData.append('_subject', `[Trường Phúc Solar] Yêu cầu khảo sát từ ${fullName} (${segment})`);
-      formData.append('_template', 'table');
-      formData.append('_captcha', 'false');
-      formData.append('Họ và tên', fullName);
-      formData.append('Số điện thoại / Zalo', phone);
-      formData.append('Nhu cầu lắp đặt', segment);
-      formData.append('Tiền điện TB/tháng', bill);
-      formData.append('Địa chỉ / Tỉnh thành', location);
-      formData.append('Ghi chú', notes);
-      formData.append('Thời gian gửi', new Date().toLocaleString('vi-VN'));
+      const payload = {
+        _subject: `[Trường Phúc Solar] Yêu cầu khảo sát từ ${fullName} (${segment})`,
+        _template: 'table',
+        _captcha: 'false',
+        Ho_va_ten: fullName,
+        So_dien_thoai_Zalo: phone,
+        Nhu_cau_lap_dat: segment,
+        Tien_dien_TB_thang: bill,
+        Dia_chi_Tinh_thanh: location,
+        Ghi_chu: notes,
+        Thoi_gian_gui: new Date().toLocaleString('vi-VN'),
+      };
 
       const response = await fetch(FORMSUBMIT_AJAX_URL, {
         method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: formData,
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
       });
 
       const data = await response.json().catch(() => ({}));

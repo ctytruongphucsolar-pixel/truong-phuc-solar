@@ -215,14 +215,17 @@
     );
   });
 
-  /* ---------- Lead Form Handling (Client-side summary + Copy/Zalo) ---------- */
+  /* ---------- Lead Form Handling (FormSubmit AJAX -> Gmail + Zalo backup) ---------- */
   const leadForm = document.getElementById('leadForm');
+  const leadSubmitBtn = document.getElementById('leadSubmitBtn');
   const formFeedback = document.getElementById('formFeedback');
+  const feedbackTitle = document.getElementById('feedbackTitle');
   const feedbackSummary = document.getElementById('feedbackSummary');
   const copyRequestBtn = document.getElementById('copyRequestBtn');
+  const FORMSUBMIT_AJAX_URL = 'https://formsubmit.co/ajax/ctytruongphucsolar@gmail.com';
   let latestSummaryText = '';
 
-  leadForm?.addEventListener('submit', (e) => {
+  leadForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fullName = document.getElementById('fullName').value.trim();
     const phone = document.getElementById('phone').value.trim();
@@ -230,6 +233,9 @@
     const bill = billInput.value.trim() || 'Chưa cung cấp';
     const location = document.getElementById('location').value.trim() || 'Chưa cung cấp';
     const notes = notesInput.value.trim() || 'Không có';
+    const honey = leadForm.querySelector('[name="_honey"]')?.value || '';
+
+    if (honey) return; // Anti-spam honeypot
 
     if (!fullName || !phone) {
       alert('Vui lòng nhập đầy đủ Họ tên và Số điện thoại để Trường Phúc Solar có thể liên hệ lại.');
@@ -247,10 +253,55 @@
       `- Khu vực: ${location}\n` +
       `- Ghi chú: ${notes}`;
 
-    feedbackSummary.textContent =
-      `Cảm ơn ${fullName}! Trang này chạy độc lập trên trình duyệt nên thông tin chưa tự động gửi đi. Bạn hãy nhấn "Sao chép nội dung gửi Zalo" rồi gửi qua Zalo/Hotline 0903 109 685 để được hỗ trợ ngay.`;
-    formFeedback.classList.add('is-visible');
-    formFeedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const originalBtnText = leadSubmitBtn.textContent;
+    leadSubmitBtn.disabled = true;
+    leadSubmitBtn.textContent = 'Đang gửi yêu cầu...';
+    formFeedback.classList.remove('is-visible');
+
+    try {
+      const formData = new FormData();
+      formData.append('_subject', `[Trường Phúc Solar] Yêu cầu khảo sát từ ${fullName} (${segment})`);
+      formData.append('_template', 'table');
+      formData.append('_captcha', 'false');
+      formData.append('Họ và tên', fullName);
+      formData.append('Số điện thoại / Zalo', phone);
+      formData.append('Nhu cầu lắp đặt', segment);
+      formData.append('Tiền điện TB/tháng', bill);
+      formData.append('Địa chỉ / Tỉnh thành', location);
+      formData.append('Ghi chú', notes);
+      formData.append('Thời gian gửi', new Date().toLocaleString('vi-VN'));
+
+      const response = await fetch(FORMSUBMIT_AJAX_URL, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: formData,
+      });
+
+      const data = await response.json().catch(() => ({}));
+      const msg = String(data.message || '').toLowerCase();
+
+      if (response.ok && (data.success === true || data.success === 'true')) {
+        feedbackTitle.textContent = 'Đã gửi yêu cầu thành công!';
+        feedbackSummary.textContent =
+          `Cảm ơn ${fullName}! Thông tin khảo sát đã được gửi đến Trường Phúc Solar. Kỹ sư sẽ liên hệ qua số ${phone} sớm nhất — hoặc bạn có thể nhắn Zalo/gọi ngay 0903 109 685 nếu cần tư vấn gấp.`;
+        leadForm.reset();
+      } else if (msg.includes('activate') || msg.includes('confirm')) {
+        feedbackTitle.textContent = 'Cần xác nhận kích hoạt lần đầu';
+        feedbackSummary.textContent =
+          `Hệ thống FormSubmit đã gửi email kích hoạt về hộp thư nhận đơn. Chủ trang vui lòng mở email và bấm "Activate Form" một lần duy nhất để các đơn sau tự động vào Gmail. Hiện bạn vẫn có thể sao chép nội dung bên dưới gửi qua Zalo 0903 109 685.`;
+      } else {
+        throw new Error(data.message || 'Gửi yêu cầu chưa thành công');
+      }
+    } catch {
+      feedbackTitle.textContent = 'Chưa gửi tự động được — vui lòng gửi qua Zalo';
+      feedbackSummary.textContent =
+        `Kết nối gửi email đang tạm gián đoạn. Bạn hãy bấm "Sao chép nội dung gửi Zalo" rồi gửi qua Zalo/Hotline 0903 109 685 để Trường Phúc Solar hỗ trợ ngay nhé!`;
+    } finally {
+      leadSubmitBtn.disabled = false;
+      leadSubmitBtn.textContent = originalBtnText;
+      formFeedback.classList.add('is-visible');
+      formFeedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   });
 
   copyRequestBtn?.addEventListener('click', async () => {

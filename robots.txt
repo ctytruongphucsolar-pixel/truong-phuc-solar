@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ctytruongphucsolar-pixel.github.io/truong-phuc-solar/sitemap.xml

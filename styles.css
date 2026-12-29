@@ -1481,11 +1481,17 @@ button, input, select, textarea {
 }
 
 .footer-company-name {
-  margin: 0 0 14px;
+  margin: 0 0 6px;
   font-size: 15.5px;
   font-weight: 700;
   line-height: 1.45;
   color: #FFFFFF;
+}
+
+.footer-mst {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: rgba(240, 253, 244, 0.85);
 }
 
 .footer-info-list,

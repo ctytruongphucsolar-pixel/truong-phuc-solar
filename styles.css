@@ -49,6 +49,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -59,6 +60,7 @@ body {
   line-height: 1.65;
   font-size: 16px;
   overflow-x: hidden;
+  width: 100%;
 }
 
 img, video, svg {
@@ -300,7 +302,7 @@ button, input, select, textarea {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 20px;
 }
 
 .nav-links a {
@@ -308,6 +310,7 @@ button, input, select, textarea {
   font-weight: 600;
   color: var(--ink-secondary);
   transition: color 0.16s ease;
+  white-space: nowrap;
 }
 
 .nav-links a:hover {
@@ -1098,11 +1101,14 @@ button, input, select, textarea {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  width: 100%;
   gap: 14px;
 }
 
 .phone-frame {
   width: min(340px, 100%);
+  margin-inline: auto;
   border-radius: 30px;
   padding: 12px;
   background: #0B1F13;
@@ -1111,11 +1117,12 @@ button, input, select, textarea {
 }
 
 .phone-frame video {
+  display: block;
   width: 100%;
   aspect-ratio: 9 / 16;
   border-radius: 20px;
   object-fit: cover;
-  background: #000;
+  background: #0B1F13;
 }
 
 .video-caption {
@@ -1613,6 +1620,15 @@ button, input, select, textarea {
 }
 
 /* ---------- Reveal Animation ---------- */
+.hero__inner > *,
+.segment-panel > *,
+.calc-wrapper > *,
+.proof-grid > *,
+.contact-grid > *,
+.footer-grid > * {
+  min-width: 0;
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(20px);
